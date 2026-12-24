@@ -1,0 +1,89 @@
+:root{--bg:#0c1422;--panel:#14203400;--card:#142034;--line:#26385a;--text:#e8eef8;--muted:#a3b3cc;--gold:#ffbd59;--blue:#7fb0ff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.65 Figtree,system-ui,sans-serif;overflow-wrap:break-word}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1;margin:0 0 .6em}
+h1{font-size:clamp(2.4rem,6vw,4.5rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:14px max(5%,calc(50% - 570px));background:#0c1422e8;border-bottom:1px solid var(--line)}
+.logo{font:700 1.25rem 'Bricolage Grotesque',sans-serif;color:var(--text);text-decoration:none}
+nav a{display:inline-block;padding:6px 12px;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--text);border-color:var(--gold)}
+#menu{display:none;background:none;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:1.3rem;padding:4px 12px}
+section{max-width:1140px;margin:auto;padding:80px 24px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center;min-height:calc(100vh - 70px)}
+.intro>*{animation:rise .7s both}
+.intro>:nth-child(2){animation-delay:.08s}.intro>:nth-child(3){animation-delay:.16s}.intro>:nth-child(n+4){animation-delay:.24s}
+.status::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;border-radius:50%;background:#5fe0a0}
+.role{font-size:1.5rem;font-weight:600}
+#typed{color:var(--gold);border-right:2px solid;padding-right:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.social a{margin-right:18px}
+.btn{display:inline-block;padding:11px 22px;border:1px solid var(--line);border-radius:10px;background:none;color:var(--text);font:600 1rem Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--gold)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#1b1204}
+.btn:disabled{opacity:.6;cursor:wait}
+.portrait{position:relative;width:min(100%,360px);margin:auto;animation:rise 1s .2s both}
+.arch{aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;border-radius:999px 999px 24px 24px;background:var(--card);border:2px solid var(--gold);box-shadow:18px 18px 0 -2px var(--bg),18px 18px 0 0 var(--line),0 0 70px #ffbd5933;transition:box-shadow .4s}
+.arch:hover{box-shadow:18px 18px 0 -2px var(--bg),18px 18px 0 0 var(--blue),0 0 90px #ffbd5966}
+.arch img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.arch:hover img{transform:scale(1.04)}
+.arch span{font:700 6rem 'Bricolage Grotesque',sans-serif;color:var(--gold)}
+.portrait code{position:absolute;left:-20px;bottom:22%;padding:8px 14px;background:var(--card);border:1px solid var(--line);border-radius:8px;animation:float 5s ease-in-out infinite}
+.portrait code+code{left:auto;right:-14px;bottom:auto;top:30%;animation-delay:-2.5s}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.lead{font-size:1.2rem}
+.timeline{border-left:2px solid var(--line);padding-left:28px}
+.timeline h3{position:relative;color:var(--gold)}
+.timeline h3::before{content:"";position:absolute;left:-35px;top:.2em;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .25s,border-color .25s}
+.grid .card:hover{transform:translateY(-5px);border-color:var(--blue)}
+.project{display:flex;flex-direction:column;border-top:4px solid var(--gold)}
+.project h3 a{color:inherit;text-decoration:none}
+.project ul{flex:1;padding-left:20px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{padding:3px 12px;border-radius:99px;background:#7fb0ff1c;color:#cfe0ff;font-size:.9rem}
+.narrow{max-width:800px;min-height:60vh}
+form.card:hover{border-color:var(--line)}
+.field{margin-bottom:6px}
+label{display:block;font-weight:600;margin-bottom:4px}
+input,textarea{width:100%;padding:11px 14px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;font:inherit}
+textarea{resize:vertical}
+[aria-invalid=true]{border-color:#ff8a8a}
+.error{display:block;min-height:1.6em;color:#ff9d9d}
+.toasts{position:fixed;z-index:9;top:82px;right:16px;width:min(380px,calc(100% - 32px))}
+.toast{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;margin-bottom:10px;background:var(--card);border:1px solid #5fe0a0;border-left-width:6px;border-radius:12px;box-shadow:0 12px 30px #0008;animation:rise .4s both}
+.toast.error{display:flex;min-height:0;color:var(--text);border-color:#ff8a8a}
+.toast button{background:none;border:0;color:inherit;font-size:1.4rem;cursor:pointer}
+footer{padding:40px max(5%,calc(50% - 546px));border-top:1px solid var(--line);color:var(--muted)}
+footer nav a{padding-left:0;margin-right:16px}
+footer p a{margin-right:16px}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s}
+.js .reveal.show{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:860px){
+ #menu{display:block}
+ header nav{display:none;width:100%;flex-direction:column;padding-top:10px}
+ header nav.open{display:flex}
+ .hero,.split{grid-template-columns:1fr}
+ .portrait{width:min(78%,320px)}
+ section{padding:56px 20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+
+/* Circular portrait with rotating ring */
+.portrait{aspect-ratio:1;display:grid;place-items:center}
+.portrait::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--gold),transparent 35%,var(--blue),transparent 85%,var(--gold));-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,#0000 calc(100% - 4px),#000 calc(100% - 3px));animation:spin 9s linear infinite}
+.arch,.arch:hover{width:88%;aspect-ratio:1;border-radius:50%;border:3px solid var(--line);box-shadow:0 0 70px #ffbd5940}
+.arch:hover{box-shadow:0 0 100px #ffbd5970}
+.arch img{object-position:center top}
+
+/* Animated background */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 25% 30%,#3b6fd433,transparent 35%),radial-gradient(circle at 75% 65%,#ffbd591f,transparent 30%);animation:drift 18s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{to{transform:translate(8%,-6%) scale(1.12)}}

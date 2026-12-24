@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }} | Anjali Sharma{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>{{ p.title }}</h1>
+  <p class="lead">{{ p.text }}</p>
+  <p class="tags">{% for t in p.tech %}<span>{{ t }}</span>{% endfor %}</p>
+  {% if p.note %}<p class="card">{{ p.note }}</p>{% endif %}
+  <h2>Key features</h2>
+  <ul>{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul>
+  {% include "links.html" %}
+  <a class="btn" href="{% url 'home' %}#projects">Back to projects</a>
+</section>
+{% endblock %}

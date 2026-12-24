@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load static %}
+{% block content %}
+<section id="home" class="hero">
+  <div class="intro">
+    <p class="status">Open to internships and software roles</p>
+    <h1>Hi, I’m Anjali Sharma</h1>
+    <p class="role">I build <span id="typed" data-words="Django backends|REST APIs|AI-powered features">Django backends</span></p>
+    <p>Python backend developer and final-year Computer Science Engineering student. I enjoy turning ideas into functional applications using Python and modern web technologies.</p>
+    <p class="row"><a class="btn primary" href="#projects">View projects</a><a class="btn" href="{% static 'files/resume.pdf' %}" download="Anjali_Resume.pdf">Download résumé</a><a class="btn" href="{% url 'contact' %}">Contact me</a></p>
+    <p class="social">{% include "social.html" %}</p>
+  </div>
+  <div class="portrait">
+    <div class="arch">{% if has_photo %}<img src="{% static 'images/profile.jpg' %}" alt="Anjali Sharma" width="640" height="800">{% else %}<span aria-label="Photo coming soon">AS</span>{% endif %}</div>
+    <code>Python</code><code>Django</code>
+  </div>
+</section>
+
+<section id="about" class="reveal">
+  <h2>About me</h2>
+  <div class="split">
+    <div>
+      <p class="lead">I’m a Computer Science Engineering student at Rayat Bahra University, graduating in 2027. My primary interest is Python backend development: Django, REST APIs and scalable web applications.</p>
+      <p>Through academic and personal projects I’ve explored backend logic, authentication, database management, API integration and AI-powered features.</p>
+      <p><strong>How I like to code:</strong> clear logic first, then build, test and improve.</p>
+      <p><strong>What’s next:</strong> continuing to learn and contributing to real-world software engineering projects.</p>
+    </div>
+    <div class="timeline">
+      <h3>Education</h3>
+      <p><strong>B.Tech CSE, Rayat Bahra University</strong><br>2023–2027, current percentage 78.7%</p>
+      <h3>Experience</h3>
+      <p><strong>Developer, SIC 2025 Hackathon</strong><br>Built the Online Examination System in a team of 5 and placed second.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <h2>Skills</h2>
+  <div class="grid">{% for group, items in skills.items %}
+    <div class="card"><h3>{{ group }}</h3><p class="tags">{% for s in items %}<span>{{ s }}</span>{% endfor %}</p></div>{% endfor %}
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <h2>Featured projects</h2>
+  <div class="grid">{% for p in projects %}
+    <article class="card project">
+      <h3><a href="{% url 'project' p.slug %}">{{ p.title }}</a></h3>
+      <p>{{ p.text }}</p>
+      <p class="tags">{% for t in p.tech %}<span>{{ t }}</span>{% endfor %}</p>
+      <ul>{% for f in p.features|slice:":3" %}<li>{{ f }}</li>{% endfor %}</ul>
+      <p><a class="btn primary" href="{% url 'project' p.slug %}">View details</a></p>
+      {% include "links.html" %}
+    </article>{% endfor %}
+  </div>
+</section>
+
+<section id="achievements" class="reveal">
+  <h2>Achievements</h2>
+  <div class="grid">
+    <div class="card"><h3>Second position</h3><p>SIC 2025 Hackathon</p></div>
+    <div class="card"><h3>Teamwork</h3><p>Team-based software development experience.</p></div>
+    <div class="card"><h3>Backend</h3><p>Backend development and application integration experience.</p></div>
+  </div>
+</section>
+{% endblock %}
