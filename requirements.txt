@@ -1,3 +1,4 @@
 Django>=6.0,<6.1
 mysqlclient>=2.2,<2.3
 python-dotenv>=1.0,<2
+pip freeze > requirement.txt
